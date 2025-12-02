@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Paws - Hogar para cada huella</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --beige-cremoso: #F5E8D3;
+            --beige-claro: #F9F1E7;
+            --verde-salvia: #B8D4C8;
+            --verde-menta: #A8CABA;
+            --azul-cielo: #C5E1E9;
+            --azul-suave: #D4EAEF;
+            --durazno: #FAD4C2;
+            --texto-oscuro: #4A4A4A;
+            --blanco: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--beige-claro);
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--blanco);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--verde-salvia), var(--azul-cielo));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo::before {
+            content: "🐾";
+            font-size: 30px;
+            position: absolute;
+        }
+
+        .logo-text h1 {
+            color: var(--verde-salvia);
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .logo-text p {
+            color: var(--texto-oscuro);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* Navigation */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto-oscuro);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--verde-salvia);
+        }
+
+        /* Search Bar */
+        .search-section {
+            background-color: var(--azul-suave);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .search-button {
+            padding: 1rem 2rem;
+            background-color: var(--verde-salvia);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .search-button:hover {
+            background-color: var(--verde-menta);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--beige-cremoso), var(--azul-suave));
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            color: var(--verde-salvia);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: var(--texto-oscuro);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .cta-primary {
+            background-color: var(--verde-salvia);
+            color: white;
+        }
+
+        .cta-secondary {
+            background-color: var(--durazno);
+            color: var(--texto-oscuro);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Pet Gallery */
+        .gallery-section {
+            margin: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--verde-salvia);
+            margin-bottom: 2rem;
+        }
+
+        .pet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pet-card {
+            background-color: var(--blanco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pet-image {
+            width: 100%;
+            height: 200px;
+            background-color: var(--azul-suave);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .pet-info {
+            padding: 1.5rem;
+        }
+
+        .pet-name {
+            font-size: 1.3rem;
+            color: var(--verde-salvia);
+            margin-bottom: 0.5rem;
+        }
+
+        .pet-details {
+            color: var(--texto-oscuro);
+            margin-bottom: 1rem;
+        }
+
+        .pet-status {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .status-lost {
+            background-color: #FFE5E5;
+            color: #D32F2F;
+        }
+
+        .status-found {
+            background-color: #E8F5E9;
+            color: #388E3C;
+        }
+
+        .status-adoption {
+            background-color: var(--durazno);
+            color: var(--texto-oscuro);
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background-color: var(--blanco);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            color: var(--verde-salvia);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--verde-salvia);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo"></div>
+                <div class="logo-text">
+                    <h1>Happy Paws</h1>
+                    <p>"Hogar para cada huella"</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#gallery">Galería</a></li>
+                    <li><a href="#post">Publicar</a></li>
+                    <li><a href="#chat">Chat</a></li>
+                    <li><a href="#shop">Tienda Happy</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Buscar por nombre, raza, color o zona de Cajamarca...">
+            <button class="search-button">Buscar</button>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>Happy Paws es el corazón de Cajamarca latiendo por cada patita perdida</h2>
+        <p>Aquí familias y rescatistas se unen para devolverle el hogar a quienes más nos aman sin palabras. Porque en Cajamarca ninguna huella se queda sola.</p>
+        <div class="cta-buttons">
+            <a href="#post" class="cta-button cta-primary">Publicar Mascota</a>
+            <a href="#gallery" class="cta-button cta-secondary">Ver Galería</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Features -->
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3 class="feature-title">Publicación Gratuita</h3>
+                <p>Publica perros perdidos, encontrados o en adopción con fotos y ubicación en Cajamarca</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3 class="feature-title">Chat Directo</h3>
+                <p>Coordina devoluciones y rescates directamente con otros usuarios</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛍️</div>
+                <h3 class="feature-title">Tienda Happy</h3>
+                <p>Encuentra productos para consentir a tu mejor amigo</p>
+            </div>
+        </section>
+
+        <!-- Pet Gallery -->
+        <section class="gallery-section" id="gallery">
+            <h2 class="section-title">Mascotas Recientes</h2>
+            <div class="pet-grid">
+                <div class="pet-card">
+                    <div class="pet-image">🐕</div>
+                    <div class="pet-info">
+                        <h3 class="pet-name">Max</h3>
+                        <p class="pet-details">Labrador Dorado | Zona: Baños del Inca</p>
+                        <span class="pet-status status-lost">Perdido</span>
+                    </div>
+                </div>
+                <div class="pet-card">
+                    <div class="pet-image">🐕‍🦺</div>
+                    <div class="pet-info">
+                        <h3 class="pet-name">Luna</h3>
+                        <p class="pet-details">Cruza | Zona: Cajamarca Centro</p>
+                        <span class="pet-status status-found">Encontrado</span>
+                    </div>
+                </div>
+                <div class="pet-card">
+                    <div class="pet-image">🐕</div>
+                    <div class="pet-info">
+                        <h3 class="pet-name">Rocky</h3>
+                        <p class="pet-details">Beagle | Zona: Porcón</p>
+                        <span class="pet-status status-adoption">En Adopción</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Happy Paws - Cajamarca, Perú ❤️</p>
+        <p>Porque ninguna huella se queda sola</p>
+    </footer>
+</body>
+</html>
